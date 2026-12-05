@@ -1,6 +1,13 @@
+# data, weights, secrets: never commit
 data/
 *.npz
 *.pt
+*.pth
+*.onnx
 .env
+# python
 __pycache__/
 .venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/

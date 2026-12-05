@@ -1,0 +1,26 @@
+# Root of the uv workspace. Each member has its own pyproject.toml.
+[project]
+name = "clinlens"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["clinlens-core", "xray", "api"]
+
+[tool.uv.sources]
+clinlens-core = { workspace = true }
+xray = { workspace = true }
+api = { workspace = true }
+
+[tool.uv.workspace]
+members = ["packages/core", "packages/xray", "services/api"]
+
+[dependency-groups]
+dev = ["pytest", "ruff", "httpx"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint.isort]
+known-first-party = ["clinlens_core", "xray", "api"]
