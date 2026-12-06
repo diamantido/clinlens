@@ -1,4 +1,5 @@
 """Inference service. Run: uv run uvicorn api.main:app --reload (after adding uvicorn)."""
+
 from fastapi import FastAPI
 
 app = FastAPI(title="clinlens x-ray triage")

@@ -14,13 +14,35 @@ api = { workspace = true }
 members = ["packages/core", "packages/xray", "services/api"]
 
 [dependency-groups]
-dev = ["pytest", "ruff", "httpx"]
+dev = [
+    "pytest",
+    "ruff",
+    "httpx",
+    "mypy>=2.4.1",
+    "pre-commit>=4.7.0",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, isort, pyupgrade, bugbear
+select = ["E", "F", "I", "UP", "B"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["clinlens_core", "xray", "api"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["packages/core/src", "packages/xray/src", "services/api/src", "tests"]
+check_untyped_defs = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+# third-party libraries that ship without type hints
+module = ["medmnist.*", "sklearn.*"]
+ignore_missing_imports = true
