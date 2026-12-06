@@ -1,4 +1,5 @@
 """Load PneumoniaMNIST splits as numpy arrays."""
+
 from pathlib import Path
 
 import numpy as np

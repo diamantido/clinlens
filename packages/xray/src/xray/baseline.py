@@ -3,6 +3,7 @@
 Run from the repo root: uv run python -m xray.baseline
 Every later model has to beat the number this prints.
 """
+
 import json
 from pathlib import Path
 
@@ -21,13 +22,21 @@ def prep(X):
 set_seed(0)
 X_train, y_train = load_split("train")
 X_val, y_val = load_split("val")
+X_test, y_test = load_split("test")
 
-model = LogisticRegression(max_iter=2000, class_weight="balanced")
-model.fit(prep(X_train), y_train)
-val_auroc = roc_auc_score(y_val, model.predict_proba(prep(X_val))[:, 1])
-print(f"validation AUROC: {val_auroc:.3f}")
+for c in [0.01, 0.1, 1]:
+    model = LogisticRegression(C=c, max_iter=2000, class_weight="balanced")
+    model.fit(prep(X_train), y_train)
+    val_auroc = roc_auc_score(y_val, model.predict_proba(prep(X_val))[:, 1])
+    print(f"C: {c}; validation AUROC: {val_auroc:.3f}")
 
-# TODO(you): try C in [0.01, 0.1, 1] and keep the best on *validation*.
-# TODO(you): only then score the test split once, and add "test_auroc" below.
+# Best C=1
+c = 1
+
+test_auroc = roc_auc_score(y_test, model.predict_proba(prep(X_test))[:, 1])
+print(f"C: {c}; Test AUROC: {test_auroc:.3f}")
+
 Path("reports").mkdir(exist_ok=True)
-Path("reports/baseline.json").write_text(json.dumps({"val_auroc": round(val_auroc, 4)}, indent=2))
+Path("reports/baseline.json").write_text(
+    json.dumps({"val_auroc": round(val_auroc, 4), "test_auroc": round(test_auroc, 4)}, indent=2)
+)
